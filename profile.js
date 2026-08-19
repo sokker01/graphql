@@ -186,17 +186,26 @@ async function start() {
 
         console.log("FULL USER:", stats.user?.[0]);
         console.log("STATS:", stats);
-console.log("USER:", stats.user?.[0]);
-console.log("ATTRS:", stats.user?.[0]?.attrs);
+        console.log("USER:", stats.user?.[0]);
+        console.log("ATTRS:", stats.user?.[0]?.attrs);
 
-        const gender = stats.user?.[0]?.attrs?.gender;
+        const gender = stats.user?.[0]?.attrs?.genders;
 
-        if (gender && gender.toLowerCase().includes("female")) {
-            userIcon.src = "girl.png";
+        console.log("GENDER:", gender);
+
+        if (gender?.toLowerCase() === "female") {
+            userIcon.src = "./girl.png";
         } else {
-            userIcon.src = "boy.png";
-        }
+            userIcon.src = "./boy.png"; const gender = stats.user?.[0]?.attrs?.genders;
 
+            console.log("GENDER:", gender);
+
+            if (gender?.toLowerCase() === "female") {
+                userIcon.src = "./girl.png";
+            } else {
+                userIcon.src = "./boy.png";
+            }
+        }
         userIcon.classList.add("glow");
 
         document.getElementById("userName").innerHTML = username;
