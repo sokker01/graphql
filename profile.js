@@ -682,12 +682,15 @@ function sumXpForSpecificPath(userTransactionQueryData) {
     // Calculate the sum of the amounts where path contains "/bahrain/bh-module"
     const totalXpSum = transactions.reduce((sum, transaction) => {
         // Check if the path contains the specified substring and amount is a number
+        const modulePrefix = "/bahrain/bh-module/";
+        const path = transaction.path || "";
+        const relativePath = path.startsWith(modulePrefix)
+            ? path.slice(modulePrefix.length).replace(/\/+$/, "")
+            : "";
+        const isMainProject = relativePath.length > 0 && !relativePath.includes("/");
+
         if (
-            transaction.path &&
-            transaction.path.includes("/bahrain/bh-module") &&
-            !transaction.path.includes("piscine-js/") &&
-            !transaction.path.includes("quest") &&
-            !transaction.path.includes("checkpoint-01") &&
+            isMainProject &&
             typeof transaction.amount === "number"
         ) {
             // Add to the total sum
